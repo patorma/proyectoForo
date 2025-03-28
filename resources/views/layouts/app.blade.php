@@ -10,6 +10,7 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @livewireStyles
     </head>
     <body class="font-sans antialiased">
         {{--ocupatoma todo el alto de la pantalla y gestiona un gradiente a la derecha--}}
@@ -24,5 +25,6 @@
                 {{ $slot }}
             </main>
         </div>
+        @livewireScripts
     </body>
 </html>
