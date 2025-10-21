@@ -9,4 +9,10 @@ class Category extends Model
 {
     /** @use HasFactory<\Database\Factories\CategoryFactory> */
     use HasFactory;
+
+    // se va a tener muchas preguntas
+    public function threads(){
+
+        return $this->hasMany(Thread::class);
+    }
 }
