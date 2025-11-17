@@ -18,6 +18,7 @@ class Thread extends Model
 
         return $this->belongsTo(User::class);
     }
+    //Una pregunta puede tener muchas respuestas
     public function replies(){
 
         return $this->hasMany(Reply::class);

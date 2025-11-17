@@ -48,7 +48,12 @@ class User extends Authenticatable
 
     public function avatar(){
             //con ?s=50 se indica una imagen de 50px
-            
+
         return 'https://gravatar.com/avatar/'. md5($this->email). '?s=50';
+    }
+
+    public function replies(){
+
+        return $this->hasMany(Reply::class);
     }
 }

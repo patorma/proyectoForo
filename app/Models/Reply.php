@@ -9,4 +9,9 @@ class Reply extends Model
 {
     /** @use HasFactory<\Database\Factories\ReplyFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'thread_id',
+        'body'
+    ];
 }
