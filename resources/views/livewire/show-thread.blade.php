@@ -31,6 +31,7 @@
 
         </div>
         <!--respuestas   key('reply-'.$reply->id) es un key unicco para diferenciarlos-->
+        <!--el foreach muestra el listado de las respuestas-->
         @foreach($replies as $reply)
             @livewire('show-reply',['reply' => $reply],key('reply-'.$reply->id))
         @endforeach

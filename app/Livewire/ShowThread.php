@@ -26,7 +26,10 @@ class ShowThread extends Component
     public function render()
     {
         return view('livewire.show-thread',[
-            'replies' => $this->thread->replies()->get()     //envia a todas las respuestas que pertenezca a esta pregunta
+            'replies' => $this->thread
+                ->replies()
+                ->whereNull('reply_id')
+                ->get()     //envia a todas las respuestas que pertenezca a esta pregunta
         ]);
     }
 }

@@ -11,11 +11,22 @@ class Reply extends Model
     use HasFactory;
 
     protected $fillable = [
+        'reply_id',
         'thread_id',
         'body'
     ];
 
     public function user(){
         return $this->belongsTo(User::class);
+    }
+    //una respuesta pertenece a un usuario pero tambien pertenece a una pregunta
+    public function thread(){
+        return $this->belongsTo(Thread::class);
+    }
+
+
+    public function replies(){
+
+        return $this->hasMany(Reply::class);
     }
 }
