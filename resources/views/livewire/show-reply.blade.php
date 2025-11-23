@@ -9,10 +9,25 @@
                     <p class="mb-2 text-blue-600 font-semibold text-xs">
                         {{ $reply->user->name }} <!--el nombre del usuario que creo la respuesta-->
                     </p>
-                    <p class="text-white/60  text-xs"> {{ $reply->body }}</p>
+                    <!--si se esta editando la respuesta desaparece sino aparace-->
+                     @if($is_editing) <!--si es true se crea el formulario para editar una respuesta a una respuesta-->
+                    <form wire:submit.prevent="updateReply"  class="mt-4"> <!--prevent para que la pagina no recarga-->
+                        <!--con defer evitamos el bloqueo del renderizado de la pagina web mientras se hace la descraga de alguna informacion-->
+                        <input
+                            type="text"
+                            placeholder="Escribe una respuesta"
+                            class="bg-slate-800 border-1 border-slate-900 rounded-md w-full p-3 text-white/60 text-xs"
+                            wire:model="body"
+                        >
+                    </form>
+                     @else
+                        <p class="text-white/60  text-xs"> {{ $reply->body }}</p>
+                     @endif
+
+
                      @if($is_creating) <!--si es true se crea el formulario de crear una respuesta a una respuesta-->
                     <form wire:submit.prevent="postChild"  class="mt-4"> <!--prevent para que la pagina no recarga-->
-                        <!--con defer evitamos el bloqueo del renderizado de la apgina web mientras se hace la descraga de alguna informacion-->
+                        <!--con defer evitamos el bloqueo del renderizado de la pagina web mientras se hace la descraga de alguna informacion-->
                         <input
                             type="text"
                             placeholder="Escribe una respuesta"
@@ -25,7 +40,7 @@
                         @if(is_null($reply->reply_id))<!--significa que es una repuesta principal-->
                         <a wire:click.prevent="$toggle('is_creating')" class="hover:text-white">Responder</a>
                         @endif
-                        <a class="hover:text-white">Editar</a>
+                        <a wire:click.prevent="$toggle('is_editing')"  class="hover:text-white">Editar</a>
                     </p>
                 </div>
             </div>

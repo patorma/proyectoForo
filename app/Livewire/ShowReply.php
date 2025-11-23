@@ -10,7 +10,30 @@ class ShowReply extends Component
     public Reply $reply;//esperamos una respuesta
     public $body = '';
     public $is_creating = false;
+    public $is_editing = false;
 
+       public function updatedIsCreating(){
+
+        $this->is_editing = false;
+        $this->body = '';
+    }
+    public function updatedIsEditing(){
+
+        //dd($abc);
+        $this->is_creating = false;
+        $this->body = $this->reply->body;
+    }
+
+    public function updateReply(){
+
+        //validate validar que no este vacio
+        $this->validate(['body'=> 'required']);
+        //update
+        $this->reply->update(['body' => $this->body ]);
+        //refresh
+        $this->is_editing = false;
+
+    }
     public function postChild(){
         // se evita multiples niveles de respuesta
         //revisa el nivel de jerarquia
