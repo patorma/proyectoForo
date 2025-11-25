@@ -29,6 +29,7 @@
                 wire:model.live="search"
             >
         </form>
+        <!--nuestras preguntas-->
         <!--rounded esquinas redondeadas color gradiante a la derecha: bg-gradient-to-r -->
          @foreach ($threads as $thread )
          <div class="rounded-md bg-gradient-to-r from-slate-800 to-slate-900 hover:to-slate-800 mb-4">
@@ -62,7 +63,7 @@
                            Respuesta{{ $thread->replies_count !==1 ? 's': ''  }}
 
                          |
-                         <a href="" class="hover:text-white">Editar</a>
+                         <a href="{{ route('threads.edit',$thread) }}" class="hover:text-white">Editar</a>
                     </span>
                     </p>
                  </div>

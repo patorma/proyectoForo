@@ -19,13 +19,14 @@ class ShowReply extends Component
     }
     public function updatedIsEditing(){
 
-        //dd($abc);
+        $this->authorize('update',$this->reply);
         $this->is_creating = false;
         $this->body = $this->reply->body;
     }
 
     public function updateReply(){
 
+        $this->authorize('update',$this->reply);
         //validate validar que no este vacio
         $this->validate(['body'=> 'required']);
         //update
