@@ -9,6 +9,11 @@ class Thread extends Model
 {//pregunta
     /** @use HasFactory<\Database\Factories\ThreadFactory> */
     use HasFactory;
+    protected $fillable = [
+        'category_id',
+        'title',
+        'body'
+    ];
 //un hilo o pregunta pertenece a un usuario
     public function category(){
 

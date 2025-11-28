@@ -6,12 +6,12 @@ use App\Models\Reply;
 use Livewire\Component;
 
 class ShowReply extends Component
-{
+{  //propiedades
     public Reply $reply;//esperamos una respuesta
     public $body = '';
     public $is_creating = false;
     public $is_editing = false;
-
+    //métodos que se activaran si una variable cambia dinamicamente
        public function updatedIsCreating(){
 
         $this->is_editing = false;
@@ -23,7 +23,7 @@ class ShowReply extends Component
         $this->is_creating = false;
         $this->body = $this->reply->body;
     }
-
+   //método de actualización 
     public function updateReply(){
 
         $this->authorize('update',$this->reply);

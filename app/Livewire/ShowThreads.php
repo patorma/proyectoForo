@@ -28,6 +28,9 @@ class ShowThreads extends Component
         if($this->category){//hace alusion al category definido con ''
            $threads->where('category_id',$this->category);
         }
+
+        $threads->with('user','category');
+
         $threads->withCount('replies');
         $threads->latest(); //los muestra cronologicamente
         return view('livewire.show-threads',[

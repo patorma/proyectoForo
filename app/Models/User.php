@@ -53,6 +53,11 @@ class User extends Authenticatable
         return 'https://gravatar.com/avatar/' . md5($this->email) . '?s=50';
     }
 
+    public function threads()
+    {
+
+        return $this->hasMany(Thread::class);
+    }
     public function replies()
     {
 

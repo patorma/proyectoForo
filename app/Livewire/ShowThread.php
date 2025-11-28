@@ -29,7 +29,8 @@ class ShowThread extends Component
             'replies' => $this->thread
                 ->replies()
                 ->whereNull('reply_id')
+                ->with('user','replies.user','replies.replies') //usuario de creacion
                 ->get()     //envia a todas las respuestas que pertenezca a esta pregunta
         ]);
-    }
-}
+    }//  ->with('user','replies.user') envia a todas las respuestas que pertenezca a esta pregunta y
+}    // con tus hijos y que tus respuestas hijas traigan a sus usuario y de tus respuestas hijas consulta a tus respuestas hijas
